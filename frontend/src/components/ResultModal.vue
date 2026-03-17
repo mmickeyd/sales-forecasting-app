@@ -15,7 +15,7 @@
           </div>
           <button
             @click="$emit('close')"
-            class="text-gray-400 hover:text-gray-600 text-xl font-medium transition-colors"
+            class="text-gray-400 hover:text-red-500 text-xl font-medium transition-colors"
           >
             ✕
           </button>
@@ -67,12 +67,12 @@
         </div>
 
         <!-- Close button -->
-        <button
-          @click="$emit('close')"
-          class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium py-2.5 rounded-xl transition-colors"
-        >
-          Close
-        </button>
+          <button
+            @click="$emit('close')"
+            class="w-full text-center bg-gray-100 hover:bg-red-50 hover:text-red-600 border-transparent text-gray-700 text-sm font-medium py-2.5 rounded-xl transition-colors"
+          >
+            Close
+          </button>
 
       </div>
     </div>
