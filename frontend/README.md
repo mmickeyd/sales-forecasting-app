@@ -94,6 +94,52 @@ The app will be available at `http://localhost:5173`.
 
 ---
 
+## Running Tests
+
+### Backend
+
+```bash
+cd backend
+source venv/bin/activate   # Windows: venv\Scripts\activate
+pytest tests/ -v
+```
+
+### Frontend
+
+```bash
+cd frontend
+npx vitest run
+```
+
+To run frontend tests in watch mode during development:
+
+```bash
+npx vitest
+```
+
+### What's covered
+
+**Backend (pytest)**
+
+- `/health` endpoint returns correct shape
+- `/results` default pagination, page/page_size params
+- `/results` filtering by region, store_id, and date range
+- `/results` delta computed correctly from observed and baseline revenue
+- `/results` rejects page_size over 200 with a 422
+- `/summary` returns correct shape and handles empty results
+- `/summary` uncertain_rate is always between 0 and 1
+
+**Frontend (Vitest)**
+
+- `formatCurrency` — positive, negative, zero, null, undefined
+- `formatDelta` — positive sign prefix, negative sign prefix, null
+- `isUncertain` — baseline inside CI, outside CI, on boundary, null values
+- `filtersStore` — initialization, setFilters partial update, resetFilters
+- `ResultsTable` — renders correct row count, uncertain badge, confident
+  badge, empty state, error state
+
+---
+
 ## Features
 
 - Filter by region, store ID, and date range
@@ -158,11 +204,6 @@ same separation of concerns you'd want before introducing a real database.
 
 ## What I Would Add With More Time
 
-- Unit tests for the backend filter and summary logic (pytest)
-- Unit tests for formatting utilities and store actions (Vitest)
-- Sorting by any column (delta descending would be the most useful default)
-- "Show uncertain only" toggle in the filter bar
-- Row detail modal on click
 - Docker + docker-compose with a Postgres container seeded from the dataset
 - Auto-generated TypeScript types from the FastAPI OpenAPI schema
 
