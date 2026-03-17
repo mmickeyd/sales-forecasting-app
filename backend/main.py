@@ -14,6 +14,23 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+def apply_filters(
+    data: list[dict],
+    region: Optional[str],
+    store_id: Optional[str],
+    start_date: Optional[str],
+    end_date: Optional[str],
+) -> list[dict]:
+    if region:
+        data = [r for r in data if r["region"].lower() == region.lower()]
+    if store_id:
+        data = [r for r in data if r["store_id"].lower() == store_id.lower()]
+    if start_date:
+        data = [r for r in data if r["date"] >= start_date]
+    if end_date:
+        data = [r for r in data if r["date"] <= end_date]
+    return data
+
 @app.get("/health")
 def health():
     return {"ok": True}
@@ -27,25 +44,13 @@ def get_results(
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=25, ge=1, le=200),
 ):
-    data = load_data()
+    data = apply_filters(load_data(), region, store_id, start_date, end_date)
 
-    # Apply filters
-    if region:
-        data = [r for r in data if r["region"].lower() == region.lower()]
-    if store_id:
-        data = [r for r in data if r["store_id"].lower() == store_id.lower()]
-    if start_date:
-        data = [r for r in data if r["date"] >= start_date]
-    if end_date:
-        data = [r for r in data if r["date"] <= end_date]
-
-    # Pagination
     total = len(data)
     start = (page - 1) * page_size
     end = start + page_size
     page_data = data[start:end]
 
-    # Compute delta since it's not in the raw data
     for row in page_data:
         row["delta"] = row["observed_revenue"] - row["baseline_revenue"]
 
@@ -55,3 +60,44 @@ def get_results(
         total=total,
         results=page_data,
     )
+
+@app.get("/summary")
+def get_summary(
+    region: Optional[str] = Query(default=None),
+    store_id: Optional[str] = Query(default=None),
+    start_date: Optional[str] = Query(default=None),
+    end_date: Optional[str] = Query(default=None),
+):
+    data = apply_filters(load_data(), region, store_id, start_date, end_date)
+
+    if not data:
+        return {
+            "total": 0,
+            "delta": {"min": None, "max": None, "avg": None},
+            "uncertain_rate": 0,
+            "regions": [],
+        }
+
+    deltas = [r["observed_revenue"] - r["baseline_revenue"] for r in data]
+
+    uncertain_count = sum(
+        1 for r in data if r["ci_lower"] < 0 < r["ci_upper"]
+    )
+
+    region_counts = {}
+    for r in data:
+        region_counts[r["region"]] = region_counts.get(r["region"], 0) + 1
+
+    return {
+        "total": len(data),
+        "delta": {
+            "min": round(min(deltas), 2),
+            "max": round(max(deltas), 2),
+            "avg": round(sum(deltas) / len(deltas), 2),
+        },
+        "uncertain_rate": round(uncertain_count / len(data), 4),
+        "regions": [
+            {"region": region, "count": count}
+            for region, count in sorted(region_counts.items())
+        ],
+    }
