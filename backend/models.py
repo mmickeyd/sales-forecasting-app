@@ -10,7 +10,7 @@ class StoreResult(BaseModel):
     delta: float
     ci_lower: float
     ci_upper: float
-    transactions: int
+    transactions: Optional[int] = None
     notes: Optional[str] = None
 
 class ResultsResponse(BaseModel):

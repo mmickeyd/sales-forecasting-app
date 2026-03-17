@@ -51,7 +51,7 @@
               <td class="px-4 py-3 text-gray-500 text-xs">
                 {{ formatCurrency(row.ci_lower) }} → {{ formatCurrency(row.ci_upper) }}
               </td>
-              <td class="px-4 py-3 text-gray-600">{{ row.transactions.toLocaleString() }}</td>
+              <td class="px-4 py-3 text-gray-600">{{ row.transactions?.toLocaleString() ?? '—' }}</td>
               <td class="px-4 py-3">
                 <span
                   v-if="isUncertain(row)"

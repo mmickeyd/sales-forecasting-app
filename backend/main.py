@@ -57,7 +57,11 @@ def get_results(
     # Sorting
     if sort_by and sort_by in SORTABLE_FIELDS:
         reverse = sort_order.lower() == "desc"
-        data = sorted(data, key=lambda r: (r[sort_by] is None, r[sort_by]), reverse=reverse)
+        data = sorted(
+            data,
+            key=lambda r: (r.get(sort_by) is None, r.get(sort_by) if r.get(sort_by) is not None else ""),
+            reverse=reverse
+        )
 
     total = len(data)
     start = (page - 1) * page_size

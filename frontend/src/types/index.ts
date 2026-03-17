@@ -7,7 +7,7 @@ export interface StoreResult {
     delta: number;
     ci_lower: number;
     ci_upper: number;
-    transactions: number;
+    transactions: number | null;
     notes?: string;
 }
 
