@@ -6,11 +6,16 @@
         <p class="text-gray-500 mt-1">Daily store performance dashboard</p>
       </header>
       <main>
-        <p class="text-gray-400">App coming together...</p>
+        <FilterBar />
+        <RevenueChart />
+        <ResultsTable />
       </main>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import FilterBar from './components/FilterBar.vue'
+import RevenueChart from './components/RevenueChart.vue'
+import ResultsTable from './components/ResultsTable.vue'
 </script>
