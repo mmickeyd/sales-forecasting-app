@@ -119,7 +119,7 @@ const rangeStart = computed(() => (store.page - 1) * store.pageSize + 1)
 const rangeEnd = computed(() => Math.min(store.page * store.pageSize, store.total))
 
 function isUncertain(row: StoreResult): boolean {
-  return row.ci_lower < 0 && row.ci_upper > 0
+  return row.ci_lower < row.baseline_revenue && row.baseline_revenue < row.ci_upper
 }
 
 function formatCurrency(value: number): string {

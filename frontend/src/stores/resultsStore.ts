@@ -17,7 +17,9 @@ export const useResultsStore = defineStore('results', () => {
         const filtersStore = useFiltersStore();
         if (filtersStore.uncertainOnly) {
             return allResults.value.filter(
-                (r) => r.ci_lower < 0 && r.ci_upper > 0,
+                (r) =>
+                    r.ci_lower < r.baseline_revenue &&
+                    r.baseline_revenue < r.ci_upper,
             );
         }
         return allResults.value;

@@ -92,9 +92,8 @@ defineEmits<{
 }>()
 
 const isUncertain = computed(() =>
-  props.row ? props.row.ci_lower < 0 && props.row.ci_upper > 0 : false
+  props.row ? props.row.ci_lower < props.row.baseline_revenue && props.row.baseline_revenue < props.row.ci_upper : false
 )
-
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value)
 }

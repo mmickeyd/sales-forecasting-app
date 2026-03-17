@@ -81,8 +81,8 @@ def get_summary(
     deltas = [r["observed_revenue"] - r["baseline_revenue"] for r in data]
 
     uncertain_count = sum(
-        1 for r in data if r["ci_lower"] < 0 < r["ci_upper"]
-    )
+    1 for r in data if r["ci_lower"] < r["baseline_revenue"] < r["ci_upper"]
+)
 
     region_counts = {}
     for r in data:
