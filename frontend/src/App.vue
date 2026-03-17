@@ -1,21 +1,16 @@
 <template>
-  <div class="app">
-    <header>
-      <h1>Revenue Explorer</h1>
-    </header>
-    <main>
-      <p>App coming together...</p>
-    </main>
+  <div class="min-h-screen bg-gray-50 text-gray-800">
+    <div class="max-w-7xl mx-auto px-6 py-8">
+      <header class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">Revenue Explorer</h1>
+        <p class="text-gray-500 mt-1">Daily store performance dashboard</p>
+      </header>
+      <main>
+        <p class="text-gray-400">App coming together...</p>
+      </main>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 </script>
-
-<style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: sans-serif; background: #f5f5f5; color: #333; }
-.app { max-width: 1200px; margin: 0 auto; padding: 24px; }
-header { margin-bottom: 24px; }
-h1 { font-size: 1.8rem; }
-</style>
