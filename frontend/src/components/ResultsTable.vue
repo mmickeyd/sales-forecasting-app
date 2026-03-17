@@ -37,7 +37,8 @@
             <tr
               v-for="row in store.results"
               :key="`${row.store_id}-${row.date}`"
-              class="border-b border-gray-100 hover:bg-gray-50 transition-colors"
+                @click="selectedRow = row"
+              class="border-b border-gray-100 hover:bg-gray-50 transition-colors cursor-pointer"
               :class="{ 'bg-yellow-50': isUncertain(row) }"
             >
               <td class="px-4 py-3 font-medium text-gray-900">{{ row.store_id }}</td>
@@ -99,14 +100,17 @@
     </div>
 
   </div>
+  <ResultModal :row="selectedRow" @close="selectedRow = null" />
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useResultsStore } from '../stores/resultsStore'
+import ResultModal from './ResultModal.vue'
 import type { StoreResult } from '../types'
 
 const store = useResultsStore()
+const selectedRow = ref<StoreResult | null>(null)
 
 const totalPages = computed(() => Math.ceil(store.total / store.pageSize))
 const rangeStart = computed(() => (store.page - 1) * store.pageSize + 1)
