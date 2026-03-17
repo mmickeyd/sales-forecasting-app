@@ -1,9 +1,8 @@
 <template>
-  <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+  <div ref="tableRef" class="bg-white rounded-xl shadow-sm border border-gray-200">
     
     <!-- Loading -->
     <div v-if="store.loading" class="flex items-center justify-center py-24 text-gray-400">
-      <span class="text-sm">Loading...</span>
     </div>
 
     <!-- Error -->
@@ -79,7 +78,7 @@
         </p>
         <div class="flex gap-2">
           <button
-            @click="store.setPage(store.page - 1)"
+            @click="changePage(store.page - 1)"
             :disabled="store.page === 1"
             class="px-3 py-1.5 text-sm rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
@@ -89,7 +88,7 @@
             Page {{ store.page }} of {{ totalPages }}
           </span>
           <button
-            @click="store.setPage(store.page + 1)"
+            @click="changePage(store.page + 1)"
             :disabled="store.page >= totalPages"
             class="px-3 py-1.5 text-sm rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
@@ -104,6 +103,8 @@
 </template>
 
 <script setup lang="ts">
+
+
 import { computed, ref } from 'vue'
 import { useResultsStore } from '../stores/resultsStore'
 import ResultModal from './ResultModal.vue'
@@ -111,6 +112,7 @@ import type { StoreResult } from '../types'
 
 const store = useResultsStore()
 const selectedRow = ref<StoreResult | null>(null)
+const tableRef = ref<HTMLElement | null>(null)
 
 const totalPages = computed(() => Math.ceil(store.total / store.pageSize))
 const rangeStart = computed(() => (store.page - 1) * store.pageSize + 1)
@@ -140,4 +142,10 @@ function deltaClass(value: number): string {
   if (value < 0) return 'text-red-600'
   return 'text-gray-500'
 }
+
+function changePage(newPage: number) {
+  store.setPage(newPage)
+  tableRef.value?.scrollIntoView()
+}
+
 </script>

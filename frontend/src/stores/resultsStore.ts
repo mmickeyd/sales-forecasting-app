@@ -22,6 +22,7 @@ export const useResultsStore = defineStore('results', () => {
             const [resultsData, summaryData] = await Promise.all([
                 fetchResults(filtersStore.filters, page.value, pageSize.value),
                 fetchSummary(filtersStore.filters),
+                new Promise((resolve) => setTimeout(resolve, 400)),
             ]);
 
             results.value = resultsData.results;
