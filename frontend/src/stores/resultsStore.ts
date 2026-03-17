@@ -47,7 +47,7 @@ export const useResultsStore = defineStore('results', () => {
                     sortOrder.value,
                 ),
                 fetchSummary(filtersStore.filters),
-                new Promise((resolve) => setTimeout(resolve, 400)),
+                new Promise((resolve) => setTimeout(resolve, 600)),
             ]);
 
             allResults.value = resultsData.results;

@@ -37,8 +37,8 @@
           </div>
           <div class="bg-gray-50 rounded-xl p-4">
             <p class="text-xs text-gray-500 font-medium uppercase tracking-wide mb-1">Transactions</p>
-            <p class="text-lg font-semibold text-gray-800">{{ row.transactions.toLocaleString() }}</p>
-          </div>
+            <p class="text-lg font-semibold text-gray-800">{{ row.transactions?.toLocaleString() ?? '—' }}</p>          
+        </div>
         </div>
 
         <!-- Confidence interval -->

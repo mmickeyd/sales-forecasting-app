@@ -130,6 +130,23 @@ a database query.
 
 ---
 
+**Docker / Postgres not implemented**
+The nice-to-have spec includes a Docker + Postgres setup. I made a deliberate
+decision to skip it for the following reasons:
+
+- The dataset is static and read-only — there are no writes, no concurrent
+  users, and no relational queries that would benefit from a database
+- The dataset is small enough to load into memory instantly with no
+  perceptible performance difference vs a DB query
+- Adding Postgres would introduce infrastructure complexity (container
+  networking, seed scripts, health checks, migration order) with no
+  functional gain for this use case
+
+The `data.py` module is intentionally isolated as the single data access
+layer. Swapping it from JSON to a Postgres connection would be a one-file
+change — the rest of the application wouldn't need to know. This is the
+same separation of concerns you'd want before introducing a real database.
+
 ## What I Would Add With More Time
 
 - Unit tests for the backend filter and summary logic (pytest)
