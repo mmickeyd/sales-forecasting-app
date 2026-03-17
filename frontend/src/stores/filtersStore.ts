@@ -10,6 +10,8 @@ export const useFiltersStore = defineStore('filters', () => {
         end_date: '',
     });
 
+    const uncertainOnly = ref(false);
+
     function setFilters(newFilters: Partial<Filters>) {
         filters.value = { ...filters.value, ...newFilters };
     }
@@ -21,7 +23,8 @@ export const useFiltersStore = defineStore('filters', () => {
             start_date: '',
             end_date: '',
         };
+        uncertainOnly.value = false;
     }
 
-    return { filters, setFilters, resetFilters };
+    return { filters, uncertainOnly, setFilters, resetFilters };
 });

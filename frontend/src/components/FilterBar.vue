@@ -45,6 +45,20 @@
         />
       </div>
 
+      <!-- Uncertain Only -->
+<div class="flex flex-col justify-end gap-1">
+  <label class="text-sm font-medium text-gray-600">Uncertain Only</label>
+  <button
+    @click="toggleUncertain"
+    :class="filtersStore.uncertainOnly
+      ? 'bg-yellow-400 text-white border-yellow-400'
+      : 'bg-white text-gray-600 border-gray-300'"
+    class="border rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:opacity-80 text-left"
+  >
+    {{ filtersStore.uncertainOnly ? '⚠ Uncertain Only' : 'Show All' }}
+  </button>
+</div>
+
     </div>
 
     <div class="flex gap-3 mt-5">
@@ -77,17 +91,21 @@ const regions = ['West', 'East', 'North', 'South', 'Central']
 
 const localFilters = ref<Filters>({ ...filtersStore.filters })
 
-function applyFilters() {
+const applyFilters = () => {
   filtersStore.setFilters(localFilters.value)
   resultsStore.page = 1
   resultsStore.loadResults()
 }
 
-function resetFilters() {
+const resetFilters = () => {
   filtersStore.resetFilters()
   localFilters.value = { region: '', store_id: '', start_date: '', end_date: '' }
   resultsStore.page = 1
   resultsStore.loadResults()
+}
+
+const toggleUncertain = () => {
+  filtersStore.uncertainOnly = !filtersStore.uncertainOnly
 }
 
 onMounted(() => {

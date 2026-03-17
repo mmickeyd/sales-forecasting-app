@@ -1,17 +1,27 @@
 import { defineStore } from 'pinia';
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import type { StoreResult, SummaryResponse } from '../types';
 import { fetchResults, fetchSummary } from '../api';
 import { useFiltersStore } from './filtersStore';
 
 export const useResultsStore = defineStore('results', () => {
-    const results = ref<StoreResult[]>([]);
+    const allResults = ref<StoreResult[]>([]);
     const summary = ref<SummaryResponse | null>(null);
     const total = ref(0);
     const page = ref(1);
     const pageSize = ref(25);
     const loading = ref(false);
     const error = ref<string | null>(null);
+
+    const results = computed(() => {
+        const filtersStore = useFiltersStore();
+        if (filtersStore.uncertainOnly) {
+            return allResults.value.filter(
+                (r) => r.ci_lower < 0 && r.ci_upper > 0,
+            );
+        }
+        return allResults.value;
+    });
 
     async function loadResults() {
         const filtersStore = useFiltersStore();
@@ -25,7 +35,7 @@ export const useResultsStore = defineStore('results', () => {
                 new Promise((resolve) => setTimeout(resolve, 400)),
             ]);
 
-            results.value = resultsData.results;
+            allResults.value = resultsData.results;
             total.value = resultsData.total;
             summary.value = summaryData;
         } catch (e) {
