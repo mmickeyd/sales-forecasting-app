@@ -1,6 +1,11 @@
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
-import type { StoreResult, SummaryResponse } from '../types';
+import type {
+    StoreResult,
+    SummaryResponse,
+    SortField,
+    SortOrder,
+} from '../types';
 import { fetchResults, fetchSummary } from '../api';
 import { useFiltersStore } from './filtersStore';
 
@@ -12,6 +17,8 @@ export const useResultsStore = defineStore('results', () => {
     const pageSize = ref(25);
     const loading = ref(false);
     const error = ref<string | null>(null);
+    const sortBy = ref<SortField | null>(null);
+    const sortOrder = ref<SortOrder>('desc');
 
     const results = computed(() => {
         const filtersStore = useFiltersStore();
@@ -32,7 +39,13 @@ export const useResultsStore = defineStore('results', () => {
 
         try {
             const [resultsData, summaryData] = await Promise.all([
-                fetchResults(filtersStore.filters, page.value, pageSize.value),
+                fetchResults(
+                    filtersStore.filters,
+                    page.value,
+                    pageSize.value,
+                    sortBy.value,
+                    sortOrder.value,
+                ),
                 fetchSummary(filtersStore.filters),
                 new Promise((resolve) => setTimeout(resolve, 400)),
             ]);
@@ -47,8 +60,19 @@ export const useResultsStore = defineStore('results', () => {
         }
     };
 
-    const setPage = (newPage: number) => {
+    const setPage = (newPage: number): void => {
         page.value = newPage;
+        loadResults();
+    };
+
+    const setSort = (field: SortField): void => {
+        if (sortBy.value === field) {
+            sortOrder.value = sortOrder.value === 'desc' ? 'asc' : 'desc';
+        } else {
+            sortBy.value = field;
+            sortOrder.value = 'desc';
+        }
+        page.value = 1;
         loadResults();
     };
 
@@ -61,7 +85,10 @@ export const useResultsStore = defineStore('results', () => {
         pageSize,
         loading,
         error,
+        sortBy,
+        sortOrder,
         loadResults,
         setPage,
+        setSort,
     };
 });

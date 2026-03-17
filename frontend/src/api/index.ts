@@ -1,4 +1,10 @@
-import type { ResultsResponse, SummaryResponse, Filters } from '../types';
+import type {
+    ResultsResponse,
+    SummaryResponse,
+    Filters,
+    SortField,
+    SortOrder,
+} from '../types';
 
 const BASE_URL = 'http://localhost:8000';
 
@@ -24,8 +30,18 @@ export const fetchResults = async (
     filters: Partial<Filters>,
     page: number,
     pageSize: number,
+    sortBy: SortField | null,
+    sortOrder: SortOrder,
 ): Promise<ResultsResponse> => {
-    const qs = buildParams(filters, { page, page_size: pageSize });
+    const extra: Record<string, string | number> = {
+        page,
+        page_size: pageSize,
+    };
+    if (sortBy) {
+        extra.sort_by = sortBy;
+        extra.sort_order = sortOrder;
+    }
+    const qs = buildParams(filters, extra);
     const res = await fetch(`${BASE_URL}/results?${qs}`);
     if (!res.ok) throw new Error('Failed to fetch results');
     return res.json();

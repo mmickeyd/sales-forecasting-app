@@ -8,6 +8,7 @@
       <main>
         <FilterBar />
         <RevenueChart />
+        <SortBar />
         <ResultsTable />
       </main>
     </div>
@@ -17,5 +18,6 @@
 <script setup lang="ts">
 import FilterBar from './components/FilterBar.vue'
 import RevenueChart from './components/RevenueChart.vue'
+import SortBar from './components/SortBar.vue'
 import ResultsTable from './components/ResultsTable.vue'
 </script>

@@ -35,3 +35,14 @@ export interface Filters {
     start_date: string;
     end_date: string;
 }
+
+export type SortField =
+    | 'delta'
+    | 'transactions'
+    | 'date'
+    | 'baseline_revenue'
+    | 'observed_revenue'
+    | 'region'
+    | 'store_id';
+
+export type SortOrder = 'asc' | 'desc';
