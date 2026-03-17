@@ -54,6 +54,7 @@ export const useResultsStore = defineStore('results', () => {
 
     return {
         results,
+        allResults,
         summary,
         total,
         page,
