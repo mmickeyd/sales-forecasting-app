@@ -44,6 +44,17 @@ pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 
+## Data File
+
+The dataset `backend/data/results.json` is not included in this repository
+due to file size. Place the provided `store_revenue.json` file at:
+
+```
+backend/data/results.json
+```
+
+The backend will not start without this file present.
+
 ## API Documentation
 
 FastAPI generates interactive API documentation automatically.
