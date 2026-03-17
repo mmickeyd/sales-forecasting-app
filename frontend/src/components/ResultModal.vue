@@ -51,7 +51,7 @@
 
         <!-- Uncertainty banner -->
         <div
-          v-if="isUncertain"
+          v-if="uncertain"
           class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-4"
         >
           <p class="text-sm font-medium text-yellow-800">⚠ Uncertain Result</p>
@@ -80,8 +80,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
 import type { StoreResult } from '../types'
+import { computed } from 'vue';
 
 const props = defineProps<{
   row: StoreResult | null
@@ -91,14 +91,20 @@ defineEmits<{
   close: []
 }>()
 
-const isUncertain = computed(() =>
-  props.row ? props.row.ci_lower < props.row.baseline_revenue && props.row.baseline_revenue < props.row.ci_upper : false
-)
-function formatCurrency(value: number): string {
+const uncertain = computed(() => {
+  if (!props.row) return false
+  const { ci_lower, ci_upper, baseline_revenue } = props.row
+  if (ci_lower == null || ci_upper == null || baseline_revenue == null) return false
+  return ci_lower < baseline_revenue && baseline_revenue < ci_upper
+})
+
+function formatCurrency(value: number | null | undefined): string {
+  if (value === null || value === undefined || isNaN(value)) return '—'
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value)
 }
 
-function formatDelta(value: number): string {
+function formatDelta(value: number | null | undefined): string {
+  if (value === null || value === undefined || isNaN(value)) return '—'
   const formatted = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(Math.abs(value))
   return value >= 0 ? `+${formatted}` : `-${formatted}`
 }

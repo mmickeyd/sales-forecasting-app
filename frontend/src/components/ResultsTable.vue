@@ -119,21 +119,18 @@ const rangeStart = computed(() => (store.page - 1) * store.pageSize + 1)
 const rangeEnd = computed(() => Math.min(store.page * store.pageSize, store.total))
 
 function isUncertain(row: StoreResult): boolean {
+  if (row.ci_lower == null || row.ci_upper == null || row.baseline_revenue == null) return false
   return row.ci_lower < row.baseline_revenue && row.baseline_revenue < row.ci_upper
 }
 
-function formatCurrency(value: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-  }).format(value)
+function formatCurrency(value: number | null | undefined): string {
+  if (value === null || value === undefined || isNaN(value)) return '—'
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value)
 }
 
-function formatDelta(value: number): string {
-  const formatted = new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-  }).format(Math.abs(value))
+function formatDelta(value: number | null | undefined): string {
+  if (value === null || value === undefined || isNaN(value)) return '—'
+  const formatted = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(Math.abs(value))
   return value >= 0 ? `+${formatted}` : `-${formatted}`
 }
 
