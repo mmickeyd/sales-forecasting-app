@@ -2,10 +2,10 @@ import type { ResultsResponse, SummaryResponse, Filters } from '../types';
 
 const BASE_URL = 'http://localhost:8000';
 
-function buildParams(
+const buildParams = (
     filters: Partial<Filters>,
     extra?: Record<string, string | number>,
-): string {
+): string => {
     const params = new URLSearchParams();
 
     if (filters.region) params.set('region', filters.region);
@@ -18,24 +18,24 @@ function buildParams(
     }
 
     return params.toString();
-}
+};
 
-export async function fetchResults(
+export const fetchResults = async (
     filters: Partial<Filters>,
     page: number,
     pageSize: number,
-): Promise<ResultsResponse> {
+): Promise<ResultsResponse> => {
     const qs = buildParams(filters, { page, page_size: pageSize });
     const res = await fetch(`${BASE_URL}/results?${qs}`);
     if (!res.ok) throw new Error('Failed to fetch results');
     return res.json();
-}
+};
 
-export async function fetchSummary(
+export const fetchSummary = async (
     filters: Partial<Filters>,
-): Promise<SummaryResponse> {
+): Promise<SummaryResponse> => {
     const qs = buildParams(filters);
     const res = await fetch(`${BASE_URL}/summary?${qs}`);
     if (!res.ok) throw new Error('Failed to fetch summary');
     return res.json();
-}
+};

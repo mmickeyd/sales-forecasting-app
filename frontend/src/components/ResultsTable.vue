@@ -118,29 +118,29 @@ const totalPages = computed(() => Math.ceil(store.total / store.pageSize))
 const rangeStart = computed(() => (store.page - 1) * store.pageSize + 1)
 const rangeEnd = computed(() => Math.min(store.page * store.pageSize, store.total))
 
-function isUncertain(row: StoreResult): boolean {
+const isUncertain = (row: StoreResult): boolean => {
   if (row.ci_lower == null || row.ci_upper == null || row.baseline_revenue == null) return false
   return row.ci_lower < row.baseline_revenue && row.baseline_revenue < row.ci_upper
 }
 
-function formatCurrency(value: number | null | undefined): string {
+const formatCurrency = (value: number | null | undefined): string => {
   if (value === null || value === undefined || isNaN(value)) return '—'
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value)
 }
 
-function formatDelta(value: number | null | undefined): string {
+const formatDelta = (value: number | null | undefined): string => {
   if (value === null || value === undefined || isNaN(value)) return '—'
   const formatted = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(Math.abs(value))
   return value >= 0 ? `+${formatted}` : `-${formatted}`
 }
 
-function deltaClass(value: number): string {
+const deltaClass = (value: number): string => {
   if (value > 0) return 'text-green-600'
   if (value < 0) return 'text-red-600'
   return 'text-gray-500'
 }
 
-function changePage(newPage: number) {
+const changePage = (newPage: number) => {
   store.setPage(newPage)
   tableRef.value?.scrollIntoView()
 }

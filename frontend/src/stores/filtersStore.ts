@@ -12,11 +12,11 @@ export const useFiltersStore = defineStore('filters', () => {
 
     const uncertainOnly = ref(false);
 
-    function setFilters(newFilters: Partial<Filters>) {
+    const setFilters = (newFilters: Partial<Filters>) => {
         filters.value = { ...filters.value, ...newFilters };
-    }
+    };
 
-    function resetFilters() {
+    const resetFilters = () => {
         filters.value = {
             region: '',
             store_id: '',
@@ -24,7 +24,7 @@ export const useFiltersStore = defineStore('filters', () => {
             end_date: '',
         };
         uncertainOnly.value = false;
-    }
+    };
 
     return { filters, uncertainOnly, setFilters, resetFilters };
 });

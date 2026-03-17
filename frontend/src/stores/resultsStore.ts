@@ -25,7 +25,7 @@ export const useResultsStore = defineStore('results', () => {
         return allResults.value;
     });
 
-    async function loadResults() {
+    const loadResults = async (): Promise<void> => {
         const filtersStore = useFiltersStore();
         loading.value = true;
         error.value = null;
@@ -45,12 +45,12 @@ export const useResultsStore = defineStore('results', () => {
         } finally {
             loading.value = false;
         }
-    }
+    };
 
-    function setPage(newPage: number) {
+    const setPage = (newPage: number) => {
         page.value = newPage;
         loadResults();
-    }
+    };
 
     return {
         results,

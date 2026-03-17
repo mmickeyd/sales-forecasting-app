@@ -98,18 +98,18 @@ const uncertain = computed(() => {
   return ci_lower < baseline_revenue && baseline_revenue < ci_upper
 })
 
-function formatCurrency(value: number | null | undefined): string {
+const formatCurrency = (value: number | null | undefined): string => {
   if (value === null || value === undefined || isNaN(value)) return '—'
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value)
 }
 
-function formatDelta(value: number | null | undefined): string {
+const formatDelta = (value: number | null | undefined): string => {
   if (value === null || value === undefined || isNaN(value)) return '—'
   const formatted = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(Math.abs(value))
   return value >= 0 ? `+${formatted}` : `-${formatted}`
 }
 
-function deltaClass(value: number): string {
+const deltaClass = (value: number): string => {
   if (value > 0) return 'text-green-600'
   if (value < 0) return 'text-red-600'
   return 'text-gray-500'
