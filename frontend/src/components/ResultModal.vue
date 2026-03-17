@@ -23,26 +23,26 @@
 
         <!-- Stats grid -->
         <div class="grid grid-cols-2 gap-4 mb-6">
-          <div class="bg-gray-50 rounded-xl p-4">
+          <div class="bg-gray-50 rounded-xl p-4 text-center">
             <p class="text-xs text-gray-500 font-medium uppercase tracking-wide mb-1">Baseline Revenue</p>
             <p class="text-lg font-semibold text-gray-800">{{ formatCurrency(row.baseline_revenue) }}</p>
           </div>
-          <div class="bg-gray-50 rounded-xl p-4">
+          <div class="bg-gray-50 rounded-xl p-4 text-center">
             <p class="text-xs text-gray-500 font-medium uppercase tracking-wide mb-1">Actual Revenue</p>
             <p class="text-lg font-semibold text-gray-800">{{ formatCurrency(row.observed_revenue) }}</p>
           </div>
-          <div class="bg-gray-50 rounded-xl p-4">
+          <div class="bg-gray-50 rounded-xl p-4 text-center">
             <p class="text-xs text-gray-500 font-medium uppercase tracking-wide mb-1">Delta</p>
             <p class="text-lg font-semibold" :class="deltaClass(row.delta)">{{ formatDelta(row.delta) }}</p>
           </div>
-          <div class="bg-gray-50 rounded-xl p-4">
+          <div class="bg-gray-50 rounded-xl p-4 text-center">
             <p class="text-xs text-gray-500 font-medium uppercase tracking-wide mb-1">Transactions</p>
-            <p class="text-lg font-semibold text-gray-800">{{ row.transactions?.toLocaleString() ?? '—' }}</p>          
-        </div>
+            <p class="text-lg font-semibold text-gray-800">{{ row.transactions?.toLocaleString() ?? '—' }}</p>
+          </div>
         </div>
 
         <!-- Confidence interval -->
-        <div class="bg-gray-50 rounded-xl p-4 mb-4">
+        <div class="bg-gray-50 rounded-xl p-4 mb-4 text-center">
           <p class="text-xs text-gray-500 font-medium uppercase tracking-wide mb-1">Confidence Interval</p>
           <p class="text-sm font-medium text-gray-800">
             {{ formatCurrency(row.ci_lower) }} → {{ formatCurrency(row.ci_upper) }}
@@ -67,12 +67,12 @@
         </div>
 
         <!-- Close button -->
-          <button
-            @click="$emit('close')"
-            class="w-full text-center bg-gray-100 hover:bg-red-50 hover:text-red-600 border-transparent text-gray-700 text-sm font-medium py-2.5 rounded-xl transition-colors"
-          >
-            Close
-          </button>
+        <button
+          @click="$emit('close')"
+          class="w-full text-center bg-gray-100 hover:bg-red-50 hover:text-red-600 hover:border-red-200 border border-transparent text-gray-700 text-sm font-medium py-2.5 rounded-xl transition-colors"
+        >
+          Close
+        </button>
 
       </div>
     </div>
@@ -80,8 +80,9 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useFormatting } from '../composables/useFormatting'
 import type { StoreResult } from '../types'
-import { computed } from 'vue';
 
 const props = defineProps<{
   row: StoreResult | null
@@ -91,27 +92,10 @@ defineEmits<{
   close: []
 }>()
 
+const { formatCurrency, formatDelta, deltaClass, isUncertain } = useFormatting()
+
 const uncertain = computed(() => {
   if (!props.row) return false
-  const { ci_lower, ci_upper, baseline_revenue } = props.row
-  if (ci_lower == null || ci_upper == null || baseline_revenue == null) return false
-  return ci_lower < baseline_revenue && baseline_revenue < ci_upper
+  return isUncertain(props.row)
 })
-
-const formatCurrency = (value: number | null | undefined): string => {
-  if (value === null || value === undefined || isNaN(value)) return '—'
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value)
-}
-
-const formatDelta = (value: number | null | undefined): string => {
-  if (value === null || value === undefined || isNaN(value)) return '—'
-  const formatted = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(Math.abs(value))
-  return value >= 0 ? `+${formatted}` : `-${formatted}`
-}
-
-const deltaClass = (value: number): string => {
-  if (value > 0) return 'text-green-600'
-  if (value < 0) return 'text-red-600'
-  return 'text-gray-500'
-}
 </script>

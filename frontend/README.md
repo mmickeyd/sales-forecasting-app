@@ -44,9 +44,18 @@ pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 
-The API will be available at `http://localhost:8000`.
+## API Documentation
 
-Interactive API docs: `http://localhost:8000/docs`
+FastAPI generates interactive API documentation automatically.
+
+Once the backend is running, visit:
+
+| URL                           | Description                                                                 |
+| ----------------------------- | --------------------------------------------------------------------------- |
+| `http://localhost:8000/docs`  | Swagger UI — interactive, lets you execute requests directly in the browser |
+| `http://localhost:8000/redoc` | ReDoc — clean read-only documentation                                       |
+
+Both update automatically as endpoints change — no manual maintenance required.
 
 ### Endpoints
 
